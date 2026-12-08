@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti, mi amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBE8EE; --blob:#F7B7CB; --card:#FFFFFF; --ink:#4A1F35; --muted:#8C5C73; --accent:#B8316A; --accent2:#D9558C; --soft:#F6D5E1; --paper:#FFFDF9;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2A1220; --blob:#5E1E40; --card:#3A1A2E; --ink:#FBE8EE; --muted:#D3A9BD; --accent:#E0558C; --accent2:#F07BA8; --soft:#52283E; --paper:#FFF7F0; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#2A1220; --blob:#5E1E40; --card:#3A1A2E; --ink:#FBE8EE; --muted:#D3A9BD; --accent:#E0558C; --accent2:#F07BA8; --soft:#52283E; --paper:#FFF7F0; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:
+  radial-gradient(circle at 10% 8%,var(--blob) 0,transparent 38%),
+  radial-gradient(circle at 92% 88%,var(--blob) 0,transparent 42%),var(--bg);
+  background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.screen{display:none;width:100%;max-width:400px;background:var(--card);border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 10px 40px rgba(184,49,106,.16)}
+.screen.on{display:block;animation:in .5s ease}
+h1{font-size:2.3rem;font-weight:700;margin:0 0 8px;color:var(--accent)}
+h2{font-size:1.25rem;font-weight:700;margin:0 0 6px;color:var(--accent)}
+p{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+.btn{font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));border:0;border-radius:12px;padding:13px 26px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.stat{font-size:.8rem;font-weight:600;color:var(--accent);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.cardx{aspect-ratio:1;border:0;border-radius:12px;font-size:1.5rem;cursor:pointer;background:var(--soft);color:var(--accent);font-weight:700;transition:background .25s,transform .25s}
+.cardx.up{background:linear-gradient(135deg,var(--accent2),var(--accent));transform:rotateY(0)}
+.cardx.ok{background:var(--accent);opacity:.75}
+.reasons{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;text-align:left}
+.rs{font:inherit;display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--soft);border:0;border-radius:12px;padding:11px 13px;color:var(--ink);cursor:pointer}
+.rs .h{font-size:1.1rem;color:var(--accent);line-height:1.3}
+.rs b{display:block;font-size:.88rem}
+.rs span{display:none;font-size:.78rem;color:var(--muted)}
+.rs.open{background:#fff;box-shadow:0 0 0 1.5px var(--accent2);color:#4A1F35}
+.rs.open span{display:block}
+.paper{position:relative;background:var(--paper);color:#4A1F35;text-align:left;border-radius:10px;padding:28px 22px;box-shadow:0 8px 26px rgba(0,0,0,.14);margin-bottom:16px}
+.paper::before,.paper::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent2)}
+.paper::before{left:8px}.paper::after{right:8px}
+.paper p{color:#4A1F35;font-size:.9rem;line-height:1.65;margin:0 0 12px}
+.sign{font-weight:600;color:var(--accent)!important;margin:16px 0 0!important}
+.end{font-weight:700;color:var(--accent);margin:0 0 16px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="s1">
+  <h1>Hola, mi amor</h1>
+  <p>Hice esto solo para ti, porque hoy cumplimos tres meses.</p>
+  <button class="btn" data-go="s2">Empezar</button>
+</section>
+
+<section class="screen" id="s2">
+  <h2>Un jueguito antes de tu sorpresa</h2>
+  <p>Toca dos cartas para encontrar las parejas.</p>
+  <div class="stat">Movimientos: <span id="mv">0</span></div>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="g-next" data-go="s3" disabled>Continuar</button>
+</section>
+
+<section class="screen" id="s3">
+  <h2>Razones por las que te amo</h2>
+  <p>Toca cada corazón para descubrir una razón.</p>
+  <div class="reasons" id="reasons"></div>
+  <button class="btn" id="r-next" data-go="s4" disabled>Abrir tu carta</button>
+</section>
+
+<section class="screen" id="s4">
+  <div class="paper">
+    <p>Felices 3 meses, mi amor.</p>
+    <p>No tienes idea de cuánto me alegra haber cumplido estos tres meses junto a ti. También me alegra que ya duramos más que la última vez, jajajaja.</p>
+    <p>Te amo montones, mi amor. Gracias por tu paciencia y por cuidarme tanto.</p>
+    <p>Eres muy importante para mí, y espero que este mes sea solo uno más de muchos que vendrán.</p>
+    
+  </div>
+  <div class="end">TE AMO MUCHOTE BB 🥹✨</div>
+  <button class="btn" data-go="s1">Volver a empezar</button>
+</section>
+
+<script>
+(function(){
+  function show(id){
+    document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id===id)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var to=b.getAttribute("data-go");
+      if(to==="s2")resetGame();
+      if(to==="s3")resetReasons();
+      show(to);
+    });
+  });
+
+  /* Juego de parejas */
+  var icons=["💗","🌹","⭐","🍓","🎀","🌙","🦋","☀️"];
+  var grid=document.getElementById("grid"),mv=document.getElementById("mv"),gnext=document.getElementById("g-next");
+  var first=null,lock=false,moves=0,found=0;
+  function resetGame(){
+    var deck=icons.concat(icons).sort(function(){return Math.random()-.5});
+    grid.innerHTML="";moves=0;found=0;first=null;lock=false;mv.textContent="0";gnext.disabled=true;
+    deck.forEach(function(ic){
+      var c=document.createElement("button");
+      c.className="cardx";c.textContent="?";c.setAttribute("aria-label","Carta oculta");c.dataset.i=ic;
+      c.addEventListener("click",function(){flip(c)});
+      grid.appendChild(c);
+    });
+  }
+  function flip(c){
+    if(lock||c===first||c.classList.contains("ok"))return;
+    c.classList.add("up");c.textContent=c.dataset.i;
+    if(!first){first=c;return}
+    moves++;mv.textContent=moves;lock=true;
+    if(first.dataset.i===c.dataset.i){
+      first.classList.add("ok");c.classList.add("ok");first=null;lock=false;found++;
+      if(found===icons.length)gnext.disabled=false;
+    }else{
+      var a=first;first=null;
+      setTimeout(function(){
+        [a,c].forEach(function(x){x.classList.remove("up");x.textContent="?"});lock=false;
+      },750);
+    }
+  }
+
+  /* Razones */
+  var R=[
+    ["Tu risa","Es mi sonido favorito y hace que cualquier día mejore."],
+    ["Tu paciencia","Siempre me das el tiempo que necesito, sin prisa."],
+    ["Cómo me escuchas","Contigo siento que lo que digo importa."],
+    ["Tu forma de cuidarme","Los pequeños detalles dicen más que mil palabras."],
+    ["Lo que me haces sentir","Tranquilidad, alegría y ganas de ser mejor."],
+    ["Lo que viene","Quiero vivirlo todo contigo, un mes a la vez."]
+  ];
+  var box=document.getElementById("reasons"),rnext=document.getElementById("r-next"),opened=0;
+  function resetReasons(){
+    box.innerHTML="";opened=0;rnext.disabled=true;
+    R.forEach(function(r){
+      var b=document.createElement("button");
+      b.className="rs";
+      b.innerHTML='<i class="h" style="font-style:normal">♡</i><div><b></b><span></span></div>';
+      b.querySelector("b").textContent=r[0];
+      b.querySelector("span").textContent=r[1];
+      b.addEventListener("click",function(){
+        if(b.classList.contains("open"))return;
+        b.classList.add("open");b.querySelector(".h").textContent="♥";opened++;
+        if(opened===R.length)rnext.disabled=false;
+      });
+      box.appendChild(b);
+    });
+  }
+  resetGame();resetReasons();
+})();
+</script>
+</body>
+</html>
